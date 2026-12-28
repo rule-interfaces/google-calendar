@@ -1,0 +1,18 @@
+{
+  "namespace": "Google.Calendar",
+  "module": "Google Calendar",
+  "steps": {
+    "/calendars/{calendarId}": "calendar",
+    "/calendars/{calendarId}/acl/{ruleId}": "rule",
+    "/calendars/{calendarId}/events/{eventId}": "event",
+    "/users/me/calendarList/{calendarId}": "calendarListEntry"
+  },
+  "operations": {
+    "POST /freeBusy": "query"
+  },
+  "corrections": {
+    "paths": {
+      "/calendars/{calendarId}/events/{eventId}/instances": {"get": {"x-lists": true}}
+    }
+  }
+}
