@@ -55,11 +55,13 @@ extension GoogleCalendarContracts.API.Calendars.Events.Import.Request {
         public var eventLabelVersion: Int32?
         @Named("supportsAttachments")
         public var supportsAttachments: Bool?
+        public var fields: String?
 
-        public init(conferenceDataVersion: Int32? = nil, eventLabelVersion: Int32? = nil, supportsAttachments: Bool? = nil) {
+        public init(conferenceDataVersion: Int32? = nil, eventLabelVersion: Int32? = nil, supportsAttachments: Bool? = nil, fields: String? = nil) {
             self.conferenceDataVersion = conferenceDataVersion
             self.eventLabelVersion = eventLabelVersion
             self.supportsAttachments = supportsAttachments
+            self.fields = fields
         }
     }
 }

@@ -16,7 +16,7 @@ extension GoogleCalendarContracts.API.Users.Me {
     public struct CalendarList: CalendarList.Interface, Sendable {
         public protocol Interface {
             var watch: GoogleCalendarContracts.API.Users.Me.CalendarList.Watch { get }
-            func get(calendarId: String) async throws(Google.Calendar.Failure) -> Google.Calendar.CalendarListEntry
+            func get(calendarId: String, _ query: GoogleCalendarContracts.API.Users.Me.CalendarList.Request.GetQuery) async throws(Google.Calendar.Failure) -> Google.Calendar.CalendarListEntry
             func replace(
                 calendarId: String,
                 _ query: GoogleCalendarContracts.API.Users.Me.CalendarList.Request.ReplaceQuery,
@@ -45,6 +45,7 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Get: HTTP.Operation 
         .get
         "calendar/v3/users/me/calendarList"
         \.calendarId
+        HTTP.Query.form(GoogleCalendarContracts.API.Users.Me.CalendarList.Request.GetQuery.self)
     }
 }
 
@@ -104,12 +105,25 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList {
 
 extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
         @Named("colorRgbFormat")
         public var colorRgbFormat: Bool?
+        public var fields: String?
 
-        public init(colorRgbFormat: Bool? = nil) {
+        public init(colorRgbFormat: Bool? = nil, fields: String? = nil) {
             self.colorRgbFormat = colorRgbFormat
+            self.fields = fields
         }
     }
 }
@@ -203,9 +217,11 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("colorRgbFormat")
         public var colorRgbFormat: Bool?
+        public var fields: String?
 
-        public init(colorRgbFormat: Bool? = nil) {
+        public init(colorRgbFormat: Bool? = nil, fields: String? = nil) {
             self.colorRgbFormat = colorRgbFormat
+            self.fields = fields
         }
     }
 }
@@ -311,6 +327,7 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
         public var showOwnOrganizationOnly: Bool?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
         public init(
             maxResults: Int32? = nil,
@@ -319,7 +336,8 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
             showDeleted: Bool? = nil,
             showHidden: Bool? = nil,
             showOwnOrganizationOnly: Bool? = nil,
-            syncToken: String? = nil
+            syncToken: String? = nil,
+            fields: String? = nil
         ) {
             self.maxResults = maxResults
             self.minAccessRole = minAccessRole
@@ -328,6 +346,7 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
             self.showHidden = showHidden
             self.showOwnOrganizationOnly = showOwnOrganizationOnly
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }
@@ -337,9 +356,11 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("colorRgbFormat")
         public var colorRgbFormat: Bool?
+        public var fields: String?
 
-        public init(colorRgbFormat: Bool? = nil) {
+        public init(colorRgbFormat: Bool? = nil, fields: String? = nil) {
             self.colorRgbFormat = colorRgbFormat
+            self.fields = fields
         }
     }
 }

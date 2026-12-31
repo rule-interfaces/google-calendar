@@ -49,11 +49,13 @@ extension GoogleCalendarContracts.API.Users.Me.Settings.Watch.Request {
         public var pageToken: String?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
-        public init(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil) {
+        public init(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }

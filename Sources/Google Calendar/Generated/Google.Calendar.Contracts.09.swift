@@ -57,6 +57,7 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Watch.Request {
         public var showOwnOrganizationOnly: Bool?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
         public init(
             maxResults: Int32? = nil,
@@ -65,7 +66,8 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Watch.Request {
             showDeleted: Bool? = nil,
             showHidden: Bool? = nil,
             showOwnOrganizationOnly: Bool? = nil,
-            syncToken: String? = nil
+            syncToken: String? = nil,
+            fields: String? = nil
         ) {
             self.maxResults = maxResults
             self.minAccessRole = minAccessRole
@@ -74,6 +76,7 @@ extension GoogleCalendarContracts.API.Users.Me.CalendarList.Watch.Request {
             self.showHidden = showHidden
             self.showOwnOrganizationOnly = showOwnOrganizationOnly
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }

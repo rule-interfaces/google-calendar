@@ -16,7 +16,7 @@ extension GoogleCalendarContracts.API.Calendars {
     public struct Acl: Acl.Interface, Sendable {
         public protocol Interface {
             var watch: GoogleCalendarContracts.API.Calendars.Acl.Watch { get }
-            func get(calendarId: String, ruleId: String) async throws(Google.Calendar.Failure) -> Google.Calendar.AclRule
+            func get(calendarId: String, ruleId: String, _ query: GoogleCalendarContracts.API.Calendars.Acl.Request.GetQuery) async throws(Google.Calendar.Failure) -> Google.Calendar.AclRule
             func replace(
                 calendarId: String,
                 ruleId: String,
@@ -50,6 +50,7 @@ extension GoogleCalendarContracts.API.Calendars.Acl.Get: HTTP.Operation {
         \.calendarId
         "acl"
         \.ruleId
+        HTTP.Query.form(GoogleCalendarContracts.API.Calendars.Acl.Request.GetQuery.self)
     }
 }
 
@@ -119,12 +120,25 @@ extension GoogleCalendarContracts.API.Calendars.Acl {
 
 extension GoogleCalendarContracts.API.Calendars.Acl.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCalendarContracts.API.Calendars.Acl.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ReplaceQuery: Hashable, Sendable, Form.Coded {
         @Named("sendNotifications")
         public var sendNotifications: Bool?
+        public var fields: String?
 
-        public init(sendNotifications: Bool? = nil) {
+        public init(sendNotifications: Bool? = nil, fields: String? = nil) {
             self.sendNotifications = sendNotifications
+            self.fields = fields
         }
     }
 }
@@ -153,9 +167,11 @@ extension GoogleCalendarContracts.API.Calendars.Acl.Request {
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         @Named("sendNotifications")
         public var sendNotifications: Bool?
+        public var fields: String?
 
-        public init(sendNotifications: Bool? = nil) {
+        public init(sendNotifications: Bool? = nil, fields: String? = nil) {
             self.sendNotifications = sendNotifications
+            self.fields = fields
         }
     }
 }
@@ -190,12 +206,14 @@ extension GoogleCalendarContracts.API.Calendars.Acl.Request {
         public var showDeleted: Bool?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
-        public init(maxResults: Int32? = nil, pageToken: String? = nil, showDeleted: Bool? = nil, syncToken: String? = nil) {
+        public init(maxResults: Int32? = nil, pageToken: String? = nil, showDeleted: Bool? = nil, syncToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.showDeleted = showDeleted
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }
@@ -205,9 +223,11 @@ extension GoogleCalendarContracts.API.Calendars.Acl.Request {
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         @Named("sendNotifications")
         public var sendNotifications: Bool?
+        public var fields: String?
 
-        public init(sendNotifications: Bool? = nil) {
+        public init(sendNotifications: Bool? = nil, fields: String? = nil) {
             self.sendNotifications = sendNotifications
+            self.fields = fields
         }
     }
 }

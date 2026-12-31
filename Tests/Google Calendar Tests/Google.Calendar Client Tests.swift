@@ -37,7 +37,7 @@
                 }
 
             let event = try await Google.Calendar.Path(Google.Calendar.API(over: client)).calendar("primary").events
-                .create(.init(), .init(end: .init(date: .init(text: "2027-01-02")), start: .init(date: .init(text: "2027-01-01")), summary: "Holiday"))
+                .create(end: .init(date: .init(text: "2027-01-02")), start: .init(date: .init(text: "2027-01-01")), summary: "Holiday")
 
             #expect(event.id == "e1")
             #expect(asked.withLock { $0.count } == 1)

@@ -15,11 +15,12 @@ extension Google.Calendar.Path.Calendar.Events.QuickAdd {
     public func create(
         text: String,
         sendNotifications: Bool? = nil,
-        sendUpdates: GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery.SendUpdates? = nil
+        sendUpdates: GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery.SendUpdates? = nil,
+        fields: String? = nil
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.Event {
         try await self.contract.calendars.events.quickAdd.create(
             calendarId: self.calendarId,
-            GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery(text: text, sendNotifications: sendNotifications, sendUpdates: sendUpdates)
+            GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery(text: text, sendNotifications: sendNotifications, sendUpdates: sendUpdates, fields: fields)
         )
     }
 }

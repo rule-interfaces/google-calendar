@@ -11,7 +11,9 @@ extension Google.Calendar.Path.Users.Me {
 }
 
 extension Google.Calendar.Path.Users.Me.Settings {
-    public func list(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil) async throws(Google.Calendar.Failure) -> Google.Calendar.Settings {
-        try await self.contract.users.me.settings.list(GoogleCalendarContracts.API.Users.Me.Settings.Request.ListQuery(maxResults: maxResults, pageToken: pageToken, syncToken: syncToken))
+    public func list(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil, fields: String? = nil) async throws(Google.Calendar.Failure) -> Google.Calendar.Settings {
+        try await self.contract.users.me.settings.list(
+            GoogleCalendarContracts.API.Users.Me.Settings.Request.ListQuery(maxResults: maxResults, pageToken: pageToken, syncToken: syncToken, fields: fields)
+        )
     }
 }

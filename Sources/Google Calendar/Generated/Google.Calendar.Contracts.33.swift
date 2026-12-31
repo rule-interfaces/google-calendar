@@ -14,6 +14,7 @@ extension Google.Calendar.Path {
 
 extension Google.Calendar.Path.FreeBusy {
     public func query(
+        fields: String? = nil,
         calendarExpansionMax: Int32? = nil,
         groupExpansionMax: Int32? = nil,
         items: [Google.Calendar.FreeBusyRequestItem]? = nil,
@@ -22,6 +23,7 @@ extension Google.Calendar.Path.FreeBusy {
         timeZone: String? = nil
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.FreeBusyResponse {
         try await self.contract.freeBusy.query(
+            GoogleCalendarContracts.API.FreeBusy.Request.Query2(fields: fields),
             GoogleCalendarContracts.API.FreeBusy.Request.Query(
                 calendarExpansionMax: calendarExpansionMax,
                 groupExpansionMax: groupExpansionMax,

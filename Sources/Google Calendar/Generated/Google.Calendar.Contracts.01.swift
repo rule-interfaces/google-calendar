@@ -54,12 +54,14 @@ extension GoogleCalendarContracts.API.Calendars.Acl.Watch.Request {
         public var showDeleted: Bool?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
-        public init(maxResults: Int32? = nil, pageToken: String? = nil, showDeleted: Bool? = nil, syncToken: String? = nil) {
+        public init(maxResults: Int32? = nil, pageToken: String? = nil, showDeleted: Bool? = nil, syncToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.showDeleted = showDeleted
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }

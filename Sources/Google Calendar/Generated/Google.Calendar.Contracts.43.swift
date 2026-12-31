@@ -24,7 +24,8 @@ extension Google.Calendar.Path.Calendar.Event.Instances {
         showDeleted: Bool? = nil,
         timeMax: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
         timeMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-        timeZone: String? = nil
+        timeZone: String? = nil,
+        fields: String? = nil
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.Events {
         try await self.contract.calendars.events.instances.list(
             calendarId: self.calendarId,
@@ -38,7 +39,8 @@ extension Google.Calendar.Path.Calendar.Event.Instances {
                 showDeleted: showDeleted,
                 timeMax: timeMax,
                 timeMin: timeMin,
-                timeZone: timeZone
+                timeZone: timeZone,
+                fields: fields
             )
         )
     }

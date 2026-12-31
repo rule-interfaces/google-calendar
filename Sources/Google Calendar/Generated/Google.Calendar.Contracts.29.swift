@@ -12,5 +12,7 @@ extension Google.Calendar.Path.Users.Me {
 }
 
 extension Google.Calendar.Path.Users.Me.Setting {
-    public func get() async throws(Google.Calendar.Failure) -> Google.Calendar.Setting { try await self.contract.users.me.settings.get(setting: self.setting) }
+    public func get(fields: String? = nil) async throws(Google.Calendar.Failure) -> Google.Calendar.Setting {
+        try await self.contract.users.me.settings.get(setting: self.setting, GoogleCalendarContracts.API.Users.Me.Settings.Request.GetQuery(fields: fields))
+    }
 }

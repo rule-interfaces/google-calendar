@@ -67,6 +67,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Instances.Request {
         public var timeMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
         @Named("timeZone")
         public var timeZone: String?
+        public var fields: String?
 
         public init(
             alwaysIncludeEmail: Bool? = nil,
@@ -77,7 +78,8 @@ extension GoogleCalendarContracts.API.Calendars.Events.Instances.Request {
             showDeleted: Bool? = nil,
             timeMax: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             timeMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            timeZone: String? = nil
+            timeZone: String? = nil,
+            fields: String? = nil
         ) {
             self.alwaysIncludeEmail = alwaysIncludeEmail
             self.maxAttendees = maxAttendees
@@ -88,6 +90,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Instances.Request {
             self.timeMax = timeMax
             self.timeMin = timeMin
             self.timeZone = timeZone
+            self.fields = fields
         }
     }
 }

@@ -149,11 +149,13 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var maxAttendees: Int32?
         @Named("timeZone")
         public var timeZone: String?
+        public var fields: String?
 
-        public init(alwaysIncludeEmail: Bool? = nil, maxAttendees: Int32? = nil, timeZone: String? = nil) {
+        public init(alwaysIncludeEmail: Bool? = nil, maxAttendees: Int32? = nil, timeZone: String? = nil, fields: String? = nil) {
             self.alwaysIncludeEmail = alwaysIncludeEmail
             self.maxAttendees = maxAttendees
             self.timeZone = timeZone
+            self.fields = fields
         }
     }
 }
@@ -175,6 +177,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.ReplaceQuery.SendUpdates?
         @Named("supportsAttachments")
         public var supportsAttachments: Bool?
+        public var fields: String?
 
         public init(
             alwaysIncludeEmail: Bool? = nil,
@@ -183,7 +186,8 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             maxAttendees: Int32? = nil,
             sendNotifications: Bool? = nil,
             sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.ReplaceQuery.SendUpdates? = nil,
-            supportsAttachments: Bool? = nil
+            supportsAttachments: Bool? = nil,
+            fields: String? = nil
         ) {
             self.alwaysIncludeEmail = alwaysIncludeEmail
             self.conferenceDataVersion = conferenceDataVersion
@@ -192,6 +196,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             self.sendNotifications = sendNotifications
             self.sendUpdates = sendUpdates
             self.supportsAttachments = supportsAttachments
+            self.fields = fields
         }
     }
 }
@@ -377,6 +382,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.UpdateQuery.SendUpdates?
         @Named("supportsAttachments")
         public var supportsAttachments: Bool?
+        public var fields: String?
 
         public init(
             alwaysIncludeEmail: Bool? = nil,
@@ -385,7 +391,8 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             maxAttendees: Int32? = nil,
             sendNotifications: Bool? = nil,
             sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.UpdateQuery.SendUpdates? = nil,
-            supportsAttachments: Bool? = nil
+            supportsAttachments: Bool? = nil,
+            fields: String? = nil
         ) {
             self.alwaysIncludeEmail = alwaysIncludeEmail
             self.conferenceDataVersion = conferenceDataVersion
@@ -394,6 +401,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             self.sendNotifications = sendNotifications
             self.sendUpdates = sendUpdates
             self.supportsAttachments = supportsAttachments
+            self.fields = fields
         }
     }
 }
@@ -615,6 +623,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var timeZone: String?
         @Named("updatedMin")
         public var updatedMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var fields: String?
 
         public init(
             alwaysIncludeEmail: Bool? = nil,
@@ -634,7 +643,8 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             timeMax: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             timeMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
             timeZone: String? = nil,
-            updatedMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil
+            updatedMin: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            fields: String? = nil
         ) {
             self.alwaysIncludeEmail = alwaysIncludeEmail
             self.eventTypes = eventTypes
@@ -654,6 +664,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             self.timeMin = timeMin
             self.timeZone = timeZone
             self.updatedMin = updatedMin
+            self.fields = fields
         }
     }
 }
@@ -673,6 +684,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.CreateQuery.SendUpdates?
         @Named("supportsAttachments")
         public var supportsAttachments: Bool?
+        public var fields: String?
 
         public init(
             conferenceDataVersion: Int32? = nil,
@@ -680,7 +692,8 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             maxAttendees: Int32? = nil,
             sendNotifications: Bool? = nil,
             sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.CreateQuery.SendUpdates? = nil,
-            supportsAttachments: Bool? = nil
+            supportsAttachments: Bool? = nil,
+            fields: String? = nil
         ) {
             self.conferenceDataVersion = conferenceDataVersion
             self.eventLabelVersion = eventLabelVersion
@@ -688,6 +701,7 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
             self.sendNotifications = sendNotifications
             self.sendUpdates = sendUpdates
             self.supportsAttachments = supportsAttachments
+            self.fields = fields
         }
     }
 }
@@ -864,11 +878,13 @@ extension GoogleCalendarContracts.API.Calendars.Events.Request {
         public var sendNotifications: Bool?
         @Named("sendUpdates")
         public var sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.MoveQuery.SendUpdates?
+        public var fields: String?
 
-        public init(destination: String, sendNotifications: Bool? = nil, sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.MoveQuery.SendUpdates? = nil) {
+        public init(destination: String, sendNotifications: Bool? = nil, sendUpdates: GoogleCalendarContracts.API.Calendars.Events.Request.MoveQuery.SendUpdates? = nil, fields: String? = nil) {
             self.destination = destination
             self.sendNotifications = sendNotifications
             self.sendUpdates = sendUpdates
+            self.fields = fields
         }
     }
 }

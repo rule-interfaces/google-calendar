@@ -1,7 +1,11 @@
 public import Coder
 import Coder_Macros
+public import Form
+import Form_IETF_RFC_3339
+public import Form_Macros
 public import Google_Calendar_Types
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 public import IETF_RFC_3339
@@ -15,7 +19,10 @@ extension GoogleCalendarContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct FreeBusy: FreeBusy.Interface, Sendable {
         public protocol Interface {
-            func query(_ request: GoogleCalendarContracts.API.FreeBusy.Request.Query) async throws(Google.Calendar.Failure) -> Google.Calendar.FreeBusyResponse
+            func query(
+                _ query: GoogleCalendarContracts.API.FreeBusy.Request.Query2,
+                _ request: GoogleCalendarContracts.API.FreeBusy.Request.Query
+            ) async throws(Google.Calendar.Failure) -> Google.Calendar.FreeBusyResponse
         }
     }
 }
@@ -27,12 +34,24 @@ extension GoogleCalendarContracts.API.FreeBusy.Query: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .post
         "calendar/v3/freeBusy"
+        HTTP.Query.form(GoogleCalendarContracts.API.FreeBusy.Request.Query2.self)
         HTTP.Body.json(GoogleCalendarContracts.API.FreeBusy.Request.Query.self)
     }
 }
 
 extension GoogleCalendarContracts.API.FreeBusy {
     public enum Request {}
+}
+
+extension GoogleCalendarContracts.API.FreeBusy.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Query2: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
 }
 
 extension GoogleCalendarContracts.API.FreeBusy.Request {

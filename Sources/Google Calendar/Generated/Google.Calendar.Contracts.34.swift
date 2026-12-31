@@ -14,9 +14,12 @@ extension Google.Calendar.Path {
 extension Google.Calendar.Path.Calendar {
     public func clear() async throws(Google.Calendar.Failure) { try await self.contract.calendars.clear(calendarId: self.calendarId) }
 
-    public func get() async throws(Google.Calendar.Failure) -> Google.Calendar.Calendar { try await self.contract.calendars.get(calendarId: self.calendarId) }
+    public func get(fields: String? = nil) async throws(Google.Calendar.Failure) -> Google.Calendar.Calendar {
+        try await self.contract.calendars.get(calendarId: self.calendarId, GoogleCalendarContracts.API.Calendars.Request.GetQuery(fields: fields))
+    }
 
     public func replace(
+        fields: String? = nil,
         autoAcceptInvitations: Bool? = nil,
         conferenceProperties: Google.Calendar.ConferenceProperties? = nil,
         dataOwner: String? = nil,
@@ -32,6 +35,7 @@ extension Google.Calendar.Path.Calendar {
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.Calendar {
         try await self.contract.calendars.replace(
             calendarId: self.calendarId,
+            GoogleCalendarContracts.API.Calendars.Request.ReplaceQuery(fields: fields),
             GoogleCalendarContracts.API.Calendars.Request.Replace(
                 autoAcceptInvitations: autoAcceptInvitations,
                 conferenceProperties: conferenceProperties,
@@ -50,6 +54,7 @@ extension Google.Calendar.Path.Calendar {
     }
 
     public func update(
+        fields: String? = nil,
         autoAcceptInvitations: Bool? = nil,
         conferenceProperties: Google.Calendar.ConferenceProperties? = nil,
         dataOwner: String? = nil,
@@ -65,6 +70,7 @@ extension Google.Calendar.Path.Calendar {
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.Calendar {
         try await self.contract.calendars.update(
             calendarId: self.calendarId,
+            GoogleCalendarContracts.API.Calendars.Request.UpdateQuery(fields: fields),
             GoogleCalendarContracts.API.Calendars.Request.Update(
                 autoAcceptInvitations: autoAcceptInvitations,
                 conferenceProperties: conferenceProperties,

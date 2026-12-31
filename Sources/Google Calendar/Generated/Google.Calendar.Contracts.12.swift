@@ -15,7 +15,7 @@ extension GoogleCalendarContracts.API.Users.Me {
     public struct Settings: Settings.Interface, Sendable {
         public protocol Interface {
             var watch: GoogleCalendarContracts.API.Users.Me.Settings.Watch { get }
-            func get(setting: String) async throws(Google.Calendar.Failure) -> Google.Calendar.Setting
+            func get(setting: String, _ query: GoogleCalendarContracts.API.Users.Me.Settings.Request.GetQuery) async throws(Google.Calendar.Failure) -> Google.Calendar.Setting
             func list(_ query: GoogleCalendarContracts.API.Users.Me.Settings.Request.ListQuery) async throws(Google.Calendar.Failure) -> Google.Calendar.Settings
         }
     }
@@ -29,6 +29,7 @@ extension GoogleCalendarContracts.API.Users.Me.Settings.Get: HTTP.Operation {
         .get
         "calendar/v3/users/me/settings"
         \.setting
+        HTTP.Query.form(GoogleCalendarContracts.API.Users.Me.Settings.Request.GetQuery.self)
     }
 }
 
@@ -47,6 +48,17 @@ extension GoogleCalendarContracts.API.Users.Me.Settings {
 
 extension GoogleCalendarContracts.API.Users.Me.Settings.Request {
     @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension GoogleCalendarContracts.API.Users.Me.Settings.Request {
+    @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         @Named("maxResults")
         public var maxResults: Int32?
@@ -54,11 +66,13 @@ extension GoogleCalendarContracts.API.Users.Me.Settings.Request {
         public var pageToken: String?
         @Named("syncToken")
         public var syncToken: String?
+        public var fields: String?
 
-        public init(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil) {
+        public init(maxResults: Int32? = nil, pageToken: String? = nil, syncToken: String? = nil, fields: String? = nil) {
             self.maxResults = maxResults
             self.pageToken = pageToken
             self.syncToken = syncToken
+            self.fields = fields
         }
     }
 }

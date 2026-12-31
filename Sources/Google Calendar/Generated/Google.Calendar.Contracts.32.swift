@@ -11,5 +11,7 @@ extension Google.Calendar.Path {
 }
 
 extension Google.Calendar.Path.Colors {
-    public func get() async throws(Google.Calendar.Failure) -> Google.Calendar.Colors { try await self.contract.colors.get() }
+    public func get(fields: String? = nil) async throws(Google.Calendar.Failure) -> Google.Calendar.Colors {
+        try await self.contract.colors.get(GoogleCalendarContracts.API.Colors.Request.GetQuery(fields: fields))
+    }
 }

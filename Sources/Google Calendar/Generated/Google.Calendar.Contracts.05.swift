@@ -44,11 +44,13 @@ extension GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request {
         public var sendNotifications: Bool?
         @Named("sendUpdates")
         public var sendUpdates: GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery.SendUpdates?
+        public var fields: String?
 
-        public init(text: String, sendNotifications: Bool? = nil, sendUpdates: GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery.SendUpdates? = nil) {
+        public init(text: String, sendNotifications: Bool? = nil, sendUpdates: GoogleCalendarContracts.API.Calendars.Events.QuickAdd.Request.CreateQuery.SendUpdates? = nil, fields: String? = nil) {
             self.text = text
             self.sendNotifications = sendNotifications
             self.sendUpdates = sendUpdates
+            self.fields = fields
         }
     }
 }

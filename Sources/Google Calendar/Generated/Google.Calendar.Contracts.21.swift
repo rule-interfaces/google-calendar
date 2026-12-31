@@ -12,6 +12,7 @@ extension Google.Calendar.Path {
 
 extension Google.Calendar.Path.Calendars {
     public func create(
+        fields: String? = nil,
         autoAcceptInvitations: Bool? = nil,
         conferenceProperties: Google.Calendar.ConferenceProperties? = nil,
         dataOwner: String? = nil,
@@ -26,6 +27,7 @@ extension Google.Calendar.Path.Calendars {
         workingHours: GoogleCalendarContracts.API.Calendars.Request.Create.WorkingHours? = nil
     ) async throws(Google.Calendar.Failure) -> Google.Calendar.Calendar {
         try await self.contract.calendars.create(
+            GoogleCalendarContracts.API.Calendars.Request.CreateQuery(fields: fields),
             GoogleCalendarContracts.API.Calendars.Request.Create(
                 autoAcceptInvitations: autoAcceptInvitations,
                 conferenceProperties: conferenceProperties,
