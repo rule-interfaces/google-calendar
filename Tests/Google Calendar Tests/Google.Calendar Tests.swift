@@ -12,7 +12,7 @@ extension `Google.Calendar Tests` {
     static func answering(_ status: HTTP.Status, _ body: String) -> Google.Calendar.Path {
         Google.Calendar.Path(
             Google.Calendar.API(sending: { _ in
-                HTTP.Router.Response(status: status, headers: [], content: body.utf8.map(Byte.init(bitPattern:)))
+                HTTP.Router.Response(status: status, headers: [], content: [Byte](utf8: body))
             })
         )
     }
